@@ -104,7 +104,7 @@ export function auditIndividualCfdi(cfdi: CfdiData): AuditAlert[] {
       const timbrado = new Date(cfdi.fechaTimbrado).getTime();
       const diffHoras = (timbrado - emision) / (1000 * 60 * 60);
 
-      if (diffHoras > 72) {
+      if (Number.isFinite(diffHoras) && diffHoras > 72) {
         alerts.push({
           id: `${cfdi.id}-timbrado-extemporaneo`,
           code: "TIMBRADO_LATE",
@@ -128,18 +128,22 @@ export function auditIndividualCfdi(cfdi: CfdiData): AuditAlert[] {
 export function auditBatchCfdis(cfdis: CfdiData[]): CfdiData[] {
   const uuidCount = new Map<string, number>();
 
-  // Contabilizar frecuencias de UUID
+  // Contabilizar frecuencias de UUID (normalizado sin distinguir mayúsculas/minúsculas)
   for (const c of cfdis) {
     if (c.uuid) {
-      uuidCount.set(c.uuid, (uuidCount.get(c.uuid) || 0) + 1);
+      const normalized = c.uuid.trim().toUpperCase();
+      if (normalized) {
+        uuidCount.set(normalized, (uuidCount.get(normalized) || 0) + 1);
+      }
     }
   }
 
   return cfdis.map((cfdi) => {
     const individualAlerts = auditIndividualCfdi(cfdi);
+    const normalized = cfdi.uuid ? cfdi.uuid.trim().toUpperCase() : "";
 
     // Alerta de duplicidad de UUID
-    if (cfdi.uuid && (uuidCount.get(cfdi.uuid) || 0) > 1) {
+    if (normalized && (uuidCount.get(normalized) || 0) > 1) {
       individualAlerts.push({
         id: `${cfdi.id}-dup-uuid`,
         code: "DUPLICATE_UUID",
