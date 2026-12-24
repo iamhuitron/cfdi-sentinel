@@ -18,7 +18,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-1D1A16?style=flat-square&labelColor=141210&logoColor=D4B87A" alt="License" /></a>
 </p>
 
-![CFDI Sentinel live demo preview](./assets/preview.png)
+![CFDI Sentinel interactive demo](./assets/demo.gif)
 
 > **Ecosistema Fiscal — ¿Buscas el motor en Python o CLI para servidores y ERPs?**  
 > Conoce **[CFDI SAT Engine](https://github.com/iamhuitron/cfdi-sat-engine)**: El motor complementario de línea de comandos en Python 3.10+ (cero dependencias externas) diseñado para auditorías batch masivas de miles de XMLs en procesos desatendidos, tareas cron y pipelines backend.
