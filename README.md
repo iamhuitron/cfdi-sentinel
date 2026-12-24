@@ -2,7 +2,7 @@
 
 <p align="left">
   <strong>Auditor Fiscal Digital y Conciliador de Facturas CFDI 4.0 / 3.3 en el Navegador</strong><br>
-  Open-Source Client-Side System by <a href="https://github.com/iamhuitron"><strong>Ian Miguel Delgado Huitrón</strong></a> · Co-Founder at <a href="https://github.com/Xaol-Studio"><strong>@Xaol-Studio</strong></a>
+  Open-Source Client-Side System by <a href="https://github.com/iamhuitron"><strong>Ian Miguel Delgado Huitrón</strong></a> · Founder at <a href="https://github.com/Xaol-Studio"><strong>@Xaol-Studio</strong></a>
 </p>
 
 <p align="left">
@@ -14,17 +14,19 @@
 <p align="left">
   <img src="https://img.shields.io/badge/Privacy-100%25_Client--Side_In--Memory-1B3B2B?style=flat-square&labelColor=141210&logoColor=D4B87A" alt="Privacy" />
   <img src="https://img.shields.io/badge/SAT-CFDI_4.0_%2F_Art._69--B-611624?style=flat-square&labelColor=141210&logoColor=FAF8F5" alt="SAT" />
-  <img src="https://img.shields.io/badge/Tests-Vitest_Passing-1B3B2B?style=flat-square&logo=vitest&logoColor=D4B87A&labelColor=141210" alt="Tests" />
+  <a href="https://github.com/iamhuitron/cfdi-sentinel/actions/workflows/ci.yml"><img src="https://github.com/iamhuitron/cfdi-sentinel/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-1D1A16?style=flat-square&labelColor=141210&logoColor=D4B87A" alt="License" /></a>
 </p>
 
-> 💡 **Ecosistema Fiscal — ¿Buscas el motor en Python o CLI para servidores y ERPs?**  
+![CFDI Sentinel live demo preview](./assets/preview.png)
+
+> **Ecosistema Fiscal — ¿Buscas el motor en Python o CLI para servidores y ERPs?**  
 > Conoce **[CFDI SAT Engine](https://github.com/iamhuitron/cfdi-sat-engine)**: El motor complementario de línea de comandos en Python 3.10+ (cero dependencias externas) diseñado para auditorías batch masivas de miles de XMLs en procesos desatendidos, tareas cron y pipelines backend.
 
 
 ---
 
-## 📌 ¿Qué es CFDI Sentinel?
+## ¿Qué es CFDI Sentinel?
 
 **CFDI Sentinel** es una plataforma web de auditoría fiscal y analítica contable diseñada para contribuyentes, despachos contables y profesionistas en México. Permite arrastrar paquetes `.zip` o carpetas de facturas electrónicas `.xml` (CFDI 4.0 y 3.3) emitidas y recibidas del SAT para obtener una auditoría profunda e instantánea **directamente en el navegador**.
 
@@ -42,7 +44,7 @@ flowchart LR
 
 ---
 
-## ✨ Características Principales
+## Características Principales
 
 ### 1. 🔍 Extracción y Normalización XML (CFDI 4.0 & 3.3)
 - Procesamiento en memoria de archivos sueltos `.xml` o archivos comprimidos `.zip` con cientos de facturas mediante `fast-xml-parser` y `jszip`.
