@@ -20,7 +20,7 @@ export async function extractXmlsFromFile(file: File): Promise<ExtractedXml[]> {
 
   if (name.endsWith(".zip")) {
     const zip = new JSZip();
-    const loadedZip = await zip.loadAsync(file);
+    const loadedZip = await zip.loadAsync(await file.arrayBuffer());
     const results: ExtractedXml[] = [];
 
     const entries = Object.entries(loadedZip.files);

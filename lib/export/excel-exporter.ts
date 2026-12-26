@@ -1,6 +1,10 @@
 import * as XLSX from "xlsx";
 import type { CfdiData, FiscalSummary, DiotProvider } from "@/lib/types";
 
+function sanitizeCell(value: string): string {
+  return /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
+}
+
 export function exportFiscalAuditToExcel(
   cfdis: CfdiData[],
   summary: FiscalSummary,
@@ -43,17 +47,17 @@ export function exportFiscalAuditToExcel(
     "Tipo": c.tipoDeComprobante,
     "Folio Fiscal (UUID)": c.uuid,
     "Fecha Emisión": c.fecha,
-    "Serie": c.serie || "",
-    "Folio": c.folio || "",
-    "RFC Emisor": c.emisor.rfc,
-    "Nombre Emisor": c.emisor.nombre,
-    "Régimen Emisor": c.emisor.regimenFiscal,
-    "RFC Receptor": c.receptor.rfc,
-    "Nombre Receptor": c.receptor.nombre,
-    "Uso CFDI": c.receptor.usoCFDI,
-    "Método Pago": c.metodoPago || "",
-    "Forma Pago": c.formaPago || "",
-    "Moneda": c.moneda,
+    "Serie": sanitizeCell(c.serie || ""),
+    "Folio": sanitizeCell(c.folio || ""),
+    "RFC Emisor": sanitizeCell(c.emisor.rfc),
+    "Nombre Emisor": sanitizeCell(c.emisor.nombre),
+    "Régimen Emisor": sanitizeCell(c.emisor.regimenFiscal),
+    "RFC Receptor": sanitizeCell(c.receptor.rfc),
+    "Nombre Receptor": sanitizeCell(c.receptor.nombre),
+    "Uso CFDI": sanitizeCell(c.receptor.usoCFDI),
+    "Método Pago": sanitizeCell(c.metodoPago || ""),
+    "Forma Pago": sanitizeCell(c.formaPago || ""),
+    "Moneda": sanitizeCell(c.moneda),
     "Subtotal": c.subtotal,
     "Descuento": c.descuento,
     "IVA 16%": c.impuestos.iva16,
@@ -72,8 +76,8 @@ export function exportFiscalAuditToExcel(
 
   // 3. Hoja de Resumen DIOT
   const diotData = diot.map((d) => ({
-    "RFC Proveedor": d.rfc,
-    "Nombre o Razón Social": d.nombre,
+    "RFC Proveedor": sanitizeCell(d.rfc),
+    "Nombre o Razón Social": sanitizeCell(d.nombre),
     "Tipo Tercero": d.tipoTercero,
     "Tipo Operación": d.tipoOperacion,
     "Base IVA 16%": d.base16,
@@ -97,12 +101,12 @@ export function exportFiscalAuditToExcel(
       alertasRows.push({
         "Severidad": a.severity.toUpperCase(),
         "Código": a.code,
-        "Título de Alerta": a.title,
-        "Descripción": a.description,
-        "Impacto Fiscal": a.impact || "N/A",
-        "UUID Afectado": c.uuid,
-        "RFC Emisor": c.emisor.rfc,
-        "Nombre Emisor": c.emisor.nombre,
+        "Título de Alerta": sanitizeCell(a.title),
+        "Descripción": sanitizeCell(a.description),
+        "Impacto Fiscal": sanitizeCell(a.impact || "N/A"),
+        "UUID Afectado": sanitizeCell(c.uuid),
+        "RFC Emisor": sanitizeCell(c.emisor.rfc),
+        "Nombre Emisor": sanitizeCell(c.emisor.nombre),
         "Total Factura": `$${c.total.toFixed(2)}`,
       });
     }
