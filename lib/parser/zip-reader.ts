@@ -52,18 +52,19 @@ export async function processFileList(
 ): Promise<{ success: CfdiData[]; errors: { file: string; error: string }[] }> {
   const xmlList: ExtractedXml[] = [];
 
+  const success: CfdiData[] = [];
+  const errors: { file: string; error: string }[] = [];
+
   // 1. Extraer todos los XMLs de archivos directos o ZIPs
   for (const f of files) {
     try {
       const extracted = await extractXmlsFromFile(f);
       xmlList.push(...extracted);
     } catch (err: unknown) {
-      console.error(`Error leyendo ${f.name}:`, err);
+      const msg = err instanceof Error ? err.message : String(err);
+      errors.push({ file: f.name, error: msg });
     }
   }
-
-  const success: CfdiData[] = [];
-  const errors: { file: string; error: string }[] = [];
 
   // 2. Parsear cada XML extraído
   for (let i = 0; i < xmlList.length; i++) {
