@@ -72,10 +72,15 @@ export function calculateFiscalSummary(
       totalPagos += cfdi.total;
     } else if (cfdi.tipoDeComprobante === "E") {
       totalNotasCredito += cfdi.total;
-      // Si emitimos la nota de crédito, reduce el ingreso
+      // Si emitimos la nota de crédito, reduce el ingreso; si la recibimos, reduce el gasto
       if (isEmisor) {
         totalIngresos -= cfdi.total;
         ivaTrasladadoTotal -= cfdi.impuestos.iva16 + cfdi.impuestos.iva8;
+      } else if (isReceptor) {
+        totalGastos -= cfdi.total;
+        if (!cfdi.esEfo || cfdi.efoDetalle?.situacion !== "Definitivo") {
+          ivaAcreditableTotal -= cfdi.impuestos.iva16 + cfdi.impuestos.iva8;
+        }
       }
     } else if (cfdi.tipoDeComprobante === "I") {
       // Si tenemos un RFC objetivo, separamos rigurosamente ingresos y gastos
@@ -183,9 +188,12 @@ export function generateDiotSummary(
       }
     }
 
-    // Si los conceptos no tenían desglose explícito de base, aproximar por el subtotal
+    // Si los conceptos no tenían desglose explícito de base, aproximar desde el impuesto
     if (b16 === 0 && g.impuestos.iva16 > 0) {
       b16 = g.impuestos.iva16 / 0.16;
+    }
+    if (b8 === 0 && g.impuestos.iva8 > 0) {
+      b8 = g.impuestos.iva8 / 0.08;
     }
 
     const sign = g.tipoDeComprobante === "E" ? -1 : 1;
