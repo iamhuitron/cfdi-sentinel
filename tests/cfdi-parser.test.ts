@@ -49,7 +49,6 @@ describe("CFDI 4.0 XML Parser", () => {
   });
 
   it("debe lanzar error si el contenido XML es inválido o vacío", () => {
-    // @ts-expect-error probando error de tipado
     expect(() => parseCfdiXml("")).toThrow("Contenido XML inválido o vacío");
     // @ts-expect-error probando error de tipado
     expect(() => parseCfdiXml(null)).toThrow("Contenido XML inválido o vacío");

@@ -94,7 +94,7 @@ describe("Motor de Reglas de Auditoría Fiscal", () => {
 
   it("debe omitir ARITHMETIC_MISMATCH en complementos de pago (tipo P)", () => {
     const base = parseCfdiXml(SAMPLE_CFDIS[0].xml, "pago.xml");
-    const pago = { ...base, tipoDeComprobante: "P", subtotal: 0, total: 100 };
+    const pago = { ...base, tipoDeComprobante: "P" as const, subtotal: 0, total: 100 };
 
     expect(auditIndividualCfdi(pago).some((a) => a.code === "ARITHMETIC_MISMATCH")).toBe(false);
   });

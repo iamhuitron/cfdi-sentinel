@@ -41,4 +41,12 @@ describe("ZIP & XML reader", () => {
       [2, 2],
     ]);
   });
+
+  it("reporta archivos ZIP corruptos en errors en vez de descartarlos silenciosamente", async () => {
+    const corrupt = new File(["not-a-zip"], "corrupto.zip", { type: "application/zip" });
+    const result = await processFileList([corrupt]);
+    expect(result.success).toHaveLength(0);
+    expect(result.errors).toHaveLength(1);
+    expect(result.errors[0].file).toBe("corrupto.zip");
+  });
 });

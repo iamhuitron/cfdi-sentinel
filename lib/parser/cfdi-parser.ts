@@ -208,7 +208,7 @@ export function parseCfdiXml(xmlContent: string, fileName = "factura.xml"): Cfdi
     retencionesGlobales.push({
       impuesto: impCode,
       impuestoNombre: getImpuestoNombre(impCode),
-      tipoFactor: "Tasa",
+      tipoFactor: (r.TipoFactor || "Tasa") as "Tasa" | "Cuota" | "Exento",
       tasaOCuota: toNum(r.TasaOCuota, 0),
       base: toNum(r.Base, 0),
       importe,
